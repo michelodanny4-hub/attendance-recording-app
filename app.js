@@ -1110,6 +1110,96 @@ if (appSettingsForm) {
 $('printReport').addEventListener('click', function() {
   window.print();
 });
+
+
+// CNUC PASSWORD RECOVERY
+
+// Show the password recovery form
+$('forgotPasswordBtn').onclick = () => {
+  $('loginForm').hidden = true;
+  $('forgotPasswordBtn').hidden = true;
+  $('resetEmailForm').hidden = false;
+  $('resetEmail').value = $('email').value;
+};
+
+// Cancel password recovery
+$('cancelReset').onclick = () => {
+  $('resetEmailForm').hidden = true;
+  $('loginForm').hidden = false;
+  $('forgotPasswordBtn').hidden = false;
+};
+
+// Send password reset email
+$('resetEmailForm').onsubmit = async e => {
+  e.preventDefault();
+
+  const email = $('resetEmail').value.trim();
+
+  $('resetMsg').textContent = 'Sending recovery email...';
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://michelodanny4-hub.github.io/attendance-recording-app/'
+  });
+
+  $('resetMsg').textContent = error
+    ? error.message
+    : 'Recovery email sent. Check your Gmail inbox.';
+};
+
+// Detect password recovery link
+client.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    $('login').hidden = false;
+    $('app').hidden = true;
+    $('loginForm').hidden = true;
+    $('forgotPasswordBtn').hidden = true;
+    $('resetEmailForm').hidden = true;
+    $('newPasswordForm').hidden = false;
+  }
+});
+
+// Save the new password
+$('newPasswordForm').onsubmit = async e => {
+  e.preventDefault();
+
+  const password = $('newPassword').value;
+  const confirmPassword = $('confirmNewPassword').value;
+
+  if (password !== confirmPassword) {
+    $('newPasswordMsg').textContent =
+      'Passwords do not match.';
+    return;
+  }
+
+  if (password.length < 8) {
+    $('newPasswordMsg').textContent =
+      'Password must have at least 8 characters.';
+    return;
+  }
+
+  $('newPasswordMsg').textContent = 'Updating password...';
+
+  const { error } = await client.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    $('newPasswordMsg').textContent = error.message;
+    return;
+  }
+
+  await client.auth.signOut();
+
+  $('newPasswordForm').hidden = true;
+  $('loginForm').hidden = false;
+  $('forgotPasswordBtn').hidden = false;
+  $('email').value = 'michelodanny4@gmail.com';
+  $('password').value = '';
+
+  $('loginMsg').textContent =
+    'Password changed successfully! Sign in with your new password.';
+};
+
 if(configured)startApp();
 
 // USER MANAGEMENT
