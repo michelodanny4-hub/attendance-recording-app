@@ -980,3 +980,80 @@ button.danger {
     margin-left: 150px !important;
   }
 }
+
+/* =================================
+   CNUC PROFESSIONAL SIDEBAR DESIGN
+================================= */
+
+.sidebar {
+  width: 250px !important;
+  background: #082b63 !important;
+  padding: 25px 15px !important;
+  box-shadow: 4px 0 18px rgba(8, 43, 99, 0.12);
+  border-right: 1px solid #163e75;
+}
+
+.brand {
+  gap: 13px !important;
+  margin: 0 8px 38px !important;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.brand span {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.brand small {
+  color: #b9d4f5 !important;
+  font-size: 10px !important;
+  letter-spacing: 1.5px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar .nav {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px !important;
+  margin: 0 !important;
+  border-radius: 9px;
+  background: transparent !important;
+  color: #dceaff !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  text-align: left !important;
+  transition: background 0.2s ease;
+}
+
+.sidebar .nav:hover {
+  background: #174b91 !important;
+  color: white !important;
+}
+
+.sidebar .nav.active {
+  background: #1764bd !important;
+  color: white !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar .logout {
+  min-height: 45px;
+  border-radius: 9px;
+  background: #173d70 !important;
+  color: white !important;
+  text-align: left;
+}
+
+.sidebar .logout:hover {
+  background: #b42318 !important;
+}
