@@ -1057,3 +1057,42 @@ button.danger {
 .sidebar .logout:hover {
   background: #b42318 !important;
 }
+/* Keep the main content aligned with the sidebar */
+main {
+  margin-left: 250px !important;
+}
+
+/* Tablet layout */
+@media (max-width: 850px) {
+  .sidebar {
+    width: 190px !important;
+  }
+
+  main {
+    margin-left: 190px !important;
+    padding: 18px !important;
+  }
+}
+
+/* Phone layout */
+@media (max-width: 600px) {
+  .sidebar {
+    width: 145px !important;
+    padding: 12px 8px !important;
+  }
+
+  main {
+    margin-left: 145px !important;
+    padding: 10px !important;
+  }
+
+  .logo-img {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .sidebar .nav {
+    font-size: 11px !important;
+    padding: 10px 6px !important;
+  }
+}
