@@ -2,7 +2,37 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Attendance Record</title><link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><div id="login" class="login-wrap"><section class="login-card"><div class="logo">AR</div><h1>Attendance Record</h1><p>Sign in to manage attendance online.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required placeholder="admin@example.com"><label>Password</label><input id="password" type="password" required placeholder="Password"><button type="submit">Sign in</button></form><p id="loginMsg" class="msg"></p></section></div>
+<body><div id="login" class="login-wrap"><section class="login-card"><div class="logo">AR</div><h1>Attendance Record</h1><p>Sign in to manage attendance online.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required placeholder="admin@example.com"><label>Password</label><input id="password" type="password" required placeholder="Password"><button type="submit">Sign in</button></form> 
+<p id="loginMsg" class="msg"></p>
+
+<button type="button" id="forgotPasswordBtn"
+  class="secondary">
+  Forgot Password?
+</button>
+
+<form id="resetEmailForm" hidden>
+  <label>Enter your registered email</label>
+  <input id="resetEmail" type="email"
+    placeholder="Enter your email" required>
+  <button type="submit">Send Reset Link</button>
+  <button type="button" id="cancelReset">Cancel</button>
+  <p id="resetMsg" class="msg"></p>
+</form>
+
+<form id="newPasswordForm" hidden>
+  <h3>Create New Password</h3>
+  <label>New Password</label>
+  <input id="newPassword" type="password"
+    minlength="8" required placeholder="New password">
+  <label>Confirm New Password</label>
+  <input id="confirmNewPassword" type="password"
+    minlength="8" required placeholder="Confirm password">
+  <button type="submit">Save New Password</button>
+  <p id="newPasswordMsg" class="msg"></p>
+</form>
+</section>
+</div>
+</section></div>
 <div id="app" hidden><aside class="sidebar"> <div class="brand">
   <img src="cnuc-logo.png" alt="CNU University Logo" class="logo-img">  <span>Attendance<br><small>RECORD SYSTEM</small></span></div><nav><button class="nav active" data-page="dashboard">▦ Dashboard</button> <button class="nav" data-page="students">♙ Students</button>
 <button class="nav" data-page="programs">▣ Programs</button><button class="nav" data-page="record">✓ Record Attendance</button>             <button class="nav" data-page="reports">▤ Reports</button>
