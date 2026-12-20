@@ -1,431 +1,319 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Attendance Record</title><link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><div id="login" class="login-wrap"><section class="login-card"><div class="logo">AR</div><h1>Attendance Record</h1><p>Sign in to manage attendance online.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required placeholder="admin@example.com"><label>Password</label><input id="password" type="password" required placeholder="Password"><button type="submit">Sign in</button></form> 
-<p id="loginMsg" class="msg"></p>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Attendance Record</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
 
-<button type="button" id="forgotPasswordBtn"
-  class="secondary">
-  Forgot Password?
-</button>
+<!-- LOGIN -->
+<div id="login" class="login-wrap">
+  <section class="login-card">
+    <div class="logo">AR</div>
+    <h1>Attendance Record</h1>
+    <p class="muted">Sign in to manage attendance online.</p>
 
-<form id="resetEmailForm" hidden>
-  <label>Enter your registered email</label>
-  <input id="resetEmail" type="email"
-    placeholder="Enter your email" required>
-  <button type="submit">Send Reset Link</button>
-  <button type="button" id="cancelReset">Cancel</button>
-  <p id="resetMsg" class="msg"></p>
-</form>
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" required placeholder="admin@example.com">
+      <label>Password</label>
+      <input id="password" type="password" required placeholder="Password">
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="loginMsg" class="msg"></p>
 
-<form id="newPasswordForm" hidden>
-  <h3>Create New Password</h3>
-  <label>New Password</label>
-  <input id="newPassword" type="password"
-    minlength="8" required placeholder="New password">
-  <label>Confirm New Password</label>
-  <input id="confirmNewPassword" type="password"
-    minlength="8" required placeholder="Confirm password">
-  <button type="submit">Save New Password</button>
-  <p id="newPasswordMsg" class="msg"></p>
-</form>
-</section>
-</div>
-</section></div>
-<div id="app"><aside class="sidebar"> <div class="brand">
-  <img src="cnuc-logo.png" alt="CNU University Logo" class="logo-img">  <span>Attendance<br><small>RECORD SYSTEM</small></span></div><nav><button class="nav active" data-page="dashboard">▦ Dashboard</button> <button class="nav" data-page="students">♙ Students</button>
-<button class="nav" data-page="programs">▣ Programs</button><button class="nav" data-page="record">✓ Record Attendance</button>             <button class="nav" data-page="reports">▤ Reports</button>
-<button class="nav" data-page="history">◷ View History</button>
-    <button class="nav" data-page="users">👥 User Management</button>
-<button class="nav" data-page="settings">⚙ Settings</button>  </nav><button id="logout" class="logout">↪ Sign out</button></aside>
+    <button type="button" id="forgotPasswordBtn" class="secondary">Forgot Password?</button>
 
-<main><header class="main-header"><div><p class="eyebrow">WELCOME TO CHILANGA NORTH UNIVERSITY ATTENDANCE MANAGEMENT</p><h2 id="pageTitle">Dashboard</h2></div><div class="user">👤 Admin</div></header>
+    <form id="resetEmailForm" hidden>
+      <label>Enter your registered email</label>
+      <input id="resetEmail" type="email" placeholder="Enter your email" required>
+      <button type="submit">Send Reset Link</button>
+      <button type="button" id="cancelReset" class="secondary">Cancel</button>
+      <p id="resetMsg" class="msg"></p>
+    </form>
 
-<section id="dashboard" class="page">
-  <div class="stats">
-    <article class="panel stat-card">
-      <span>👨‍🎓 Total Students</span>
-      <strong id="totalStudents">0</strong>
-      <p class="muted">Registered learners</p>
-    </article>
-
-    <article class="panel stat-card">
-      <span>🟢 Present Today</span>
-      <strong id="presentToday">0</strong>
-      <p class="muted">Students present or late</p>
-    </article>
-
-    <article class="panel stat-card">
-      <span>🔴 Absent Today</span>
-      <strong id="absentToday">0</strong>
-      <p class="muted">Students absent</p>
-    </article>
-
-    <article class="panel stat-card">
-      <span>📊 Attendance Rate</span>
-      <strong id="rateToday">0%</strong>
-      <p class="muted">Today's attendance</p>
-    </article>
-  </div>
-
-<!-- Programme Summary and Today's Attendance -->
-<div class="dashboard-overview">
-
-  <!-- Programme Summary -->
-  <article class="panel">
-    <div class="panel-head">
-      <div>
-        <h3>📚 Programme Summary</h3>
-        <p class="muted">Number of students enrolled in each programme.</p>
-      </div>
-    </div>
-
-    <div id="programmeSummary">
-      Loading programme statistics...
-    </div>
-  </article>
-
-  <!-- Today's Attendance Overview -->
-  <article class="panel">
-    <div class="panel-head">
-      <div>
-        <h3>📅 Today's Attendance Overview</h3>
-        <p class="muted">Summary of attendance records for today.</p>
-      </div>
-    </div>
-
-    <div class="attendance-summary-card">
-      <div class="attendance-icon">👥</div>
-      <div id="todaySummary" class="empty">
-        No attendance records for today yet.
-      </div>
-    </div>
-  </article>
-
-</div>
-
-<!-- Weekly Attendance -->
-<article class="panel">
-  <div id="weeklyChart">
-    <h3>Weekly Attendance</h3>
-    <p class="muted">Attendance trends over the last 7 days.</p>
-    <div id="weeklyChartContent">
-      Loading weekly attendance...
-    </div>
-  </div>
-</article>
-
-<!-- MONTHLY ATTENDANCE CHART -->
-<article class="panel">
-  <h3>📊 Monthly Attendance</h3>
-  <p class="muted">Attendance trends for each month.</p>
-  <div id="monthlyChartContent">
-    Loading monthly attendance...
-  </div>
-</article>
+    <form id="newPasswordForm" hidden>
+      <h3>Create New Password</h3>
+      <label>New Password</label>
+      <input id="newPassword" type="password" minlength="8" required placeholder="New password">
+      <label>Confirm New Password</label>
+      <input id="confirmNewPassword" type="password" minlength="8" required placeholder="Confirm password">
+      <button type="submit">Save New Password</button>
+      <p id="newPasswordMsg" class="msg"></p>
+    </form>
   </section>
-<section id="students" class="page" hidden>
-  <article class="panel">
-
-    <div class="panel-head">
-      <div>
-        <h3>Student Directory</h3>
-        <p class="muted">Register and manage university students.</p>
-      </div>
-      <button id="addStudentBtn">+ Add student</button>
-    </div>
-
-   
-<div id="studentFormWrap" hidden
-  style="margin:18px 0;padding:22px;background:white;border:1px solid #dbe3f0;border-radius:12px;">
-
-  <div style="margin-bottom:20px;">
-    <h3 style="margin:0 0 6px;color:#172554;">Register New Student</h3>
-    <p class="muted" style="margin:0;">
-      Enter the student's details below.
-    </p>
-  </div>
-
-  <form id="studentForm" class="student-form"
-    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-
-    <div>
-      <label for="studentName">Student Full Name</label>
-      <input id="studentName" type="text" required
-        placeholder="Enter student full name"
-        style="width:100%;padding:12px;margin-top:7px;">
-    </div>
-
-    <div>
-      <label for="studentCode">Student ID / Number</label>
-      <input id="studentCode" type="text" required
-        placeholder="Enter student ID"
-        style="width:100%;padding:12px;margin-top:7px;">
-    </div>
-
-    <div>
-      <label for="studentClass">Semester</label>
-      <input id="studentClass" type="text"
-        placeholder="e.g. Semester 1"
-        style="width:100%;padding:12px;margin-top:7px;">
-    </div>
-
-    <div>
-      <label for="studentProgram">University Programme</label>
-      <select id="studentProgram" required
-        style="width:100%;padding:12px;margin-top:7px;">
-        <option value="">Select Programme</option>
-      </select>
-    </div>
-
-    <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;">
-      <button type="submit">Save Student</button>
-
-      <button type="button" id="cancelStudent" class="secondary">
-        Cancel
-      </button>
-    </div>
-
-  </form>
 </div>
 
-    <div style="margin:15px 0;">
-  <label for="programFilter">Filter by Programme</label>
-  <select id="programFilter" style="width:100%;padding:10px;">
-    <option value="">All Programmes</option>
-  </select>
+<!-- APP -->
+<div id="app" hidden>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="cnuc-logo.png" alt="CNU University Logo" class="logo-img">
+      <span>Attendance<br><small>RECORD SYSTEM</small></span>
+    </div>
+    <nav>
+      <button class="nav active" data-page="menu">⌂ Main Menu</button>
+      <button class="nav" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav" data-page="students">♙ Students</button>
+      <button class="nav" data-page="programs">▣ Programs</button>
+      <button class="nav" data-page="record">✓ Record Attendance</button>
+      <button class="nav" data-page="reports">▤ Reports</button>
+      <button class="nav" data-page="history">◷ View History</button>
+      <button class="nav" data-page="users">👥 User Management</button>
+      <button class="nav" data-page="settings">⚙ Settings</button>
+    </nav>
+    <button id="logout" class="logout">↪ Sign out</button>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="main-header">
+      <button class="hamburger" id="menuBtn" aria-label="Open menu">☰</button>
+      <div>
+        <p class="eyebrow">CHILANGA NORTH UNIVERSITY COLLEGE</p>
+        <h2 id="pageTitle">Main Menu</h2>
+      </div>
+      <div class="user">👤 Admin</div>
+    </header>
+
+    <!-- MAIN MENU -->
+    <section id="menu" class="page">
+      <div class="hello">
+        <h2>Welcome to CNUC</h2>
+        <p class="muted">Select a module below to continue.</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card" data-page="dashboard" data-title="Dashboard"><span class="ic">▦</span><strong>Dashboard</strong><span class="d">View attendance statistics</span></button>
+        <button class="menu-card" data-page="students" data-title="Students"><span class="ic">♙</span><strong>Students</strong><span class="d">Register and manage students</span></button>
+        <button class="menu-card" data-page="programs" data-title="Programs"><span class="ic">▣</span><strong>Programs</strong><span class="d">Manage university programs</span></button>
+        <button class="menu-card" data-page="record" data-title="Record Attendance"><span class="ic">✓</span><strong>Record Attendance</strong><span class="d">Mark student attendance</span></button>
+        <button class="menu-card" data-page="reports" data-title="Reports"><span class="ic">▤</span><strong>Reports</strong><span class="d">View and export reports</span></button>
+        <button class="menu-card" data-page="history" data-title="View History"><span class="ic">◷</span><strong>View History</strong><span class="d">Per-student records</span></button>
+        <button class="menu-card" data-page="users" data-title="User Management"><span class="ic">👥</span><strong>User Management</strong><span class="d">Manage staff accounts</span></button>
+        <button class="menu-card" data-page="settings" data-title="Settings"><span class="ic">⚙</span><strong>Settings</strong><span class="d">System preferences</span></button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page" hidden>
+      <div class="stats">
+        <article class="panel stat-card"><span>👨‍🎓 Total Students</span><strong id="totalStudents">0</strong><p class="muted">Registered learners</p></article>
+        <article class="panel stat-card"><span>🟢 Present Today</span><strong id="presentToday">0</strong><p class="muted">Present or late</p></article>
+        <article class="panel stat-card"><span>🔴 Absent Today</span><strong id="absentToday">0</strong><p class="muted">Students absent</p></article>
+        <article class="panel stat-card"><span>📊 Attendance Rate</span><strong id="rateToday">0%</strong><p class="muted">Today's attendance</p></article>
+      </div>
+
+      <div class="dashboard-overview">
+        <article class="panel">
+          <div class="panel-head"><div><h3>📚 Programme Summary</h3><p class="muted">Students enrolled in each programme.</p></div></div>
+          <div id="programmeSummary">Loading programme statistics...</div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>📅 Today's Attendance Overview</h3><p class="muted">Summary of today's records.</p></div></div>
+          <div class="attendance-summary-card">
+            <div class="attendance-icon">👥</div>
+            <div id="todaySummary" class="empty">No attendance records for today yet.</div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div id="weeklyChart">
+          <h3>Weekly Attendance</h3>
+          <p class="muted">Attendance trends over the last 7 days.</p>
+          <div id="weeklyChartContent">Loading weekly attendance...</div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>📊 Monthly Attendance</h3>
+        <p class="muted">Attendance trends for each month.</p>
+        <div id="monthlyChartContent">Loading monthly attendance...</div>
+      </article>
+    </section>
+
+    <!-- STUDENTS -->
+    <section id="students" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Student Directory</h3><p class="muted">Register and manage university students.</p></div>
+          <button id="addStudentBtn">+ Add student</button>
+        </div>
+
+        <div id="studentFormWrap" class="panel" hidden>
+          <h3>Register New Student</h3>
+          <p class="muted">Enter the student's details below.</p>
+          <form id="studentForm" class="student-form">
+            <label for="studentName">Student Full Name</label>
+            <input id="studentName" type="text" required placeholder="Enter student full name">
+            <label for="studentCode">Student ID / Number</label>
+            <input id="studentCode" type="text" required placeholder="Enter student ID">
+            <label for="studentClass">Semester</label>
+            <input id="studentClass" type="text" placeholder="e.g. Semester 1">
+            <label for="studentProgram">University Programme</label>
+            <select id="studentProgram" required><option value="">Select Programme</option></select>
+            <div class="panel-head" style="margin-top:14px">
+              <button type="submit">Save Student</button>
+              <button type="button" id="cancelStudent" class="secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <label for="programFilter">Filter by Programme</label>
+        <select id="programFilter"><option value="">All Programmes</option></select>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Student ID</th><th>Name</th><th>Semester</th><th>Program</th><th>Actions</th></tr></thead>
+            <tbody id="studentsRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>University Programmes</h3><p class="muted">Manage all programmes offered by the university.</p></div>
+          <button id="addProgramBtn" type="button">+ Add Programme</button>
+        </div>
+
+        <div id="programFormWrap" class="panel" hidden>
+          <h3>Register New Programme</h3>
+          <form id="programForm">
+            <label for="programName">Programme Name</label>
+            <input id="programName" type="text" placeholder="Enter programme name" required>
+            <div class="panel-head" style="margin-top:14px">
+              <button type="submit">Save Programme</button>
+              <button type="button" id="cancelProgram" class="secondary">Cancel</button>
+            </div>
+            <p id="programMsg" class="msg"></p>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No.</th><th>Programme Name</th><th>Registered Students</th><th>Actions</th></tr></thead>
+            <tbody id="programsRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- RECORD ATTENDANCE -->
+    <section id="record" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Record attendance</h3><p class="muted">Choose a date and mark each student.</p></div>
+          <input id="attendanceDate" type="date">
+        </div>
+        <div id="attendanceList" class="empty">Add students first to record attendance.</div>
+        <button id="saveAttendance" class="save-btn">Save attendance</button>
+        <p id="recordMsg" class="msg"></p>
+      </article>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Attendance report</h3><p class="muted">View records by date.</p></div>
+          <input id="reportDate" type="date">
+          <button id="loadReport">View report</button>
+          <button id="printReport">🖨 Print Report</button>
+        </div>
+        <div id="reportContent" class="empty">Select a date and view the report.</div>
+      </article>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page" hidden>
+      <article class="panel">
+        <h3>Student Attendance History</h3>
+        <p class="muted">View each student's attendance records and statistics.</p>
+        <div id="historyContent"><p>Select a student to view attendance history.</p></div>
+      </article>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="page" hidden>
+      <article class="panel">
+        <h2>⚙ System Settings</h2>
+        <p class="muted">Configure your school's information and application preferences.</p>
+        <hr>
+        <h3>🏫 School Information</h3>
+        <div id="savedSchoolInfo" hidden></div>
+        <button type="button" id="editSchoolInfo" hidden>Edit School Information</button>
+        <form id="settingsForm">
+          <label>School Name</label>
+          <input id="schoolName" type="text" placeholder="Enter school name" required>
+          <label>School Address</label>
+          <input id="schoolAddress" type="text" placeholder="Enter school address" required>
+          <label>Contact Number</label>
+          <input id="schoolContact" type="tel" placeholder="Enter contact number" required>
+          <button type="submit" style="margin-top:14px">Save School Information</button>
+        </form>
+        <p id="settingsMsg" class="msg"></p>
+        <hr>
+        <h3>🛠 Application Settings</h3>
+        <form id="appSettingsForm">
+          <label>Academic Year</label>
+          <input id="academicYear" type="text" placeholder="e.g. 2026" required>
+          <label>Attendance Session</label>
+          <select id="attendanceSession"><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option><option value="Full Day">Full Day</option></select>
+          <label>Default Attendance Status</label>
+          <select id="defaultAttendance"><option value="Present">Present</option><option value="Absent">Absent</option><option value="Late">Late</option><option value="Excused">Excused</option></select>
+          <label>Date Format</label>
+          <select id="dateFormat"><option value="YYYY-MM-DD">YYYY-MM-DD</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option></select>
+          <button type="submit" style="margin-top:14px">Save Application Settings</button>
+        </form>
+        <p id="appSettingsMsg" class="msg"></p>
+      </article>
+    </section>
+
+    <!-- USER MANAGEMENT -->
+    <section id="users" class="page" hidden>
+      <article class="panel">
+        <h2>👥 User Management</h2>
+        <p class="muted">Manage university administrators, lecturers and staff.</p>
+        <hr>
+        <h3>Register New User</h3>
+        <form id="userForm">
+          <label>Full Name</label>
+          <input id="userFullName" type="text" placeholder="Enter full name" required>
+          <label>Email Address</label>
+          <input id="userEmail" type="email" placeholder="Enter email address" required>
+          <label>User Role</label>
+          <select id="userRole" required>
+            <option value="">Select user role</option>
+            <option value="administrator">Administrator</option>
+            <option value="lecturer">Lecturer</option>
+            <option value="staff">Staff</option>
+          </select>
+          <p class="muted" style="margin-top:10px">User accounts will be created through the secure administrator process.</p>
+          <button type="submit">Register User</button>
+        </form>
+        <p id="userMsg" class="msg"></p>
+        <hr>
+        <h3>Registered Users</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Full Name</th><th>Email</th><th>Role</th></tr></thead>
+            <tbody id="usersRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
 </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Student ID</th>
-            <th>Name</th>
-            <th>Semester</th>
-            <th>Program</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="studentsRows"></tbody>
-      </table>
-    </div>
-
-  </article>
-</section>
-<section id="record" class="page" hidden><article class="panel"><div class="panel-head"><div><h3>Record attendance</h3><p class="muted">Choose a date and mark each student.</p></div><input id="attendanceDate" type="date"></div><div id="attendanceList" class="empty">Add students first to record attendance.</div><button id="saveAttendance" class="save-btn">Save attendance</button><p id="recordMsg" class="msg"></p></article></section>
-<section id="reports" class="page" hidden>
-  <article class="panel">
-    <div class="panel-head">
-      <div>
-        <h3>Attendance report</h3>
-        <p class="muted">View records by date.</p>
-      </div>
-
-      <input id="reportDate" type="date">
-      <button id="loadReport">View report</button>
-      <button id="printReport">🖨 Print Report</button>
-    </div>
-
-    <div id="reportContent" class="empty">
-      Select a date and view the report.
-    </div>
-  </article>
-</section>
-
-
-<section id="programs" class="page" hidden>
-  <article class="panel">
-
-    <div class="panel-head">
-      <div>
-        <h3>University Programmes</h3>
-        <p class="muted">Manage all programmes offered by the university.</p>
-      </div>
-
-      <button id="addProgramBtn" type="button">
-        + Add Programme
-      </button>
-    </div>
-
-    <div id="programFormWrap" hidden
-      style="padding:18px;margin-bottom:18px;border:1px solid #dbe3f0;border-radius:10px;">
-
-      <h3>Register New Programme</h3>
-
-      <form id="programForm">
-
-        <label for="programName">Programme Name</label>
-
-        <input
-          id="programName"
-          type="text"
-          placeholder="Enter programme name"
-          required
-          style="width:100%;padding:12px;margin:10px 0 15px;"
-        >
-
-        <button type="submit">Save Programme</button>
-
-        <button type="button" id="cancelProgram">
-          Cancel
-        </button>
-
-        <p id="programMsg" class="msg"></p>
-
-      </form>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>No.</th>
-            <th>Programme Name</th>
-            <th>Registered Students</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-
-        <tbody id="programsRows"></tbody>
-      </table>
-    </div>
-
-  </article>
-</section>
-
-
-<section id="history" class="page" hidden>
-  <article class="panel">
-    <h3>Student Attendance History</h3>
-    <p class="muted">View each student's attendance records and statistics.</p>
-    <div id="historyContent">
-      <p>Select a student to view attendance history.</p>
-    </div>
-  </article>
-</section>
-
-  <section id="settings" class="page" hidden>
-  <article class="panel">
-    <h2>⚙ System Settings</h2>
-    <p class="muted">Configure your school's information and application preferences.</p>
-
-    <hr>
-
-    <h3>🏫 School Information</h3>
-
-    <div id="savedSchoolInfo" hidden></div>
-
-    <button type="button" id="editSchoolInfo" hidden>
-      Edit School Information
-    </button>
-
-    <form id="settingsForm">
-      <label>School Name</label>
-      <input id="schoolName" type="text" placeholder="Enter school name" required>
-
-      <label>School Address</label>
-      <input id="schoolAddress" type="text" placeholder="Enter school address" required>
-
-      <label>Contact Number</label>
-      <input id="schoolContact" type="tel" placeholder="Enter contact number" required>
-
-      <button type="submit">Save School Information</button>
-    </form>
-
-    <p id="settingsMsg" class="msg"></p>
-
-    <hr>
-
-    <h3>🛠 Application Settings</h3>
-
-    <form id="appSettingsForm">
-
-      <label>Academic Year</label>
-      <input id="academicYear" type="text" placeholder="e.g. 2026" required>
-
-      <label>Attendance Session</label>
-      <select id="attendanceSession">
-        <option value="Morning">Morning</option>
-        <option value="Afternoon">Afternoon</option>
-        <option value="Full Day">Full Day</option>
-      </select>
-
-      <label>Default Attendance Status</label>
-      <select id="defaultAttendance">
-        <option value="Present">Present</option>
-        <option value="Absent">Absent</option>
-        <option value="Late">Late</option>
-        <option value="Excused">Excused</option>
-      </select>
-
-      <label>Date Format</label>
-      <select id="dateFormat">
-        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
-        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
-        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
-      </select>
-
-      <button type="submit">Save Application Settings</button>
-    </form>
-
-    <p id="appSettingsMsg" class="msg"></p>
-  </article>
-</section>
-
-
-<!-- USER MANAGEMENT PAGE -->
-<section id="users" class="page" hidden>
-  <article class="panel">
-    <h2>👥 User Management</h2>
-    <p class="muted">Manage university administrators, lecturers and staff.</p>
-
-    <hr>
-
-    <h3>Register New User</h3>
-
-    <form id="userForm">
-      <label>Full Name</label>
-      <input id="userFullName" type="text" placeholder="Enter full name" required>
-
-      <label>Email Address</label>
-      <input id="userEmail" type="email" placeholder="Enter email address" required>
-
-      <label>User Role</label>
-      <select id="userRole" required>
-        <option value="">Select user role</option>
-        <option value="administrator">Administrator</option>
-        <option value="lecturer">Lecturer</option>
-        <option value="staff">Staff</option>
-      </select>
-
-      <p class="muted">User accounts will be created through the secure administrator process.</p>
-
-      <button type="submit">Register User</button>
-    </form>
-
-    <p id="userMsg" class="msg"></p>
-
-    <hr>
-
-    <h3>Registered Users</h3>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Full Name</th>
-            <th>Email</th>
-            <th>Role</th>
-          </tr>
-        </thead>
-        <tbody id="usersRows"></tbody>
-      </table>
-    </div>
-  </article>
-</section>
-
-</main></div><script src="app.js"></script></body></html>
-  
-
+<script src="app.js"></script>
+</body>
+</html>
