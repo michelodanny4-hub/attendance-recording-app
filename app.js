@@ -25,6 +25,7 @@ async function startApp() {
 
   $('login').hidden = true;
   $('app').hidden = false;
+  showPage('menu', 'Main Menu');
 
   await loadStudents();
   await loadPrograms();
@@ -33,24 +34,31 @@ async function startApp() {
   await renderWeeklyAttendance();
   await renderMonthlyAttendance();
 }
+// Navigation (sidebar buttons and main-menu cards)
+const sidebar = $('sidebar'), scrim = $('scrim');
+function closeMenu() { sidebar.classList.remove('open'); scrim.classList.remove('show'); }
+$('menuBtn').onclick = () => {
+  const open = sidebar.classList.toggle('open');
+  scrim.classList.toggle('show', open);
+};
+scrim.onclick = closeMenu;
 
-// Main menu navigation
-document.querySelectorAll('[data-page]').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.page').forEach(page => {
-      page.hidden = true;
-    });
-
-    const page = document.getElementById(button.dataset.page);
-
-    if (page) {
-      page.hidden = false;
-    }
-
-    $('pageTitle').textContent = button.textContent.trim();
-  });
+function showPage(name, title) {
+  document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== name);
+  document.querySelectorAll('.sidebar .nav').forEach(b =>
+    b.classList.toggle('active', b.dataset.page === name));
+  $('pageTitle').textContent = title ||
+    document.querySelector('.sidebar [data-page="' + name + '"]')
+      ?.textContent.replace(/^\S+\s/, '').trim() || '';
+  closeMenu();
+  if (name === 'history') showHistory();
+  if (name === 'users') loadUsers();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-page]');
+  if (b) showPage(b.dataset.page, b.dataset.title);
 });
-
 // Load students from Supabase
 async function loadStudents() {
   const { data, error } = await client
@@ -921,8 +929,6 @@ $('programFilter').addEventListener('change', renderStudents);
 
 
 // Student attendance history
-document.querySelector('[data-page="history"]')
-  ?.addEventListener('click', showHistory);
 
 function showHistory() {
   $('historyContent').innerHTML = `
@@ -1193,7 +1199,7 @@ $('newPasswordForm').onsubmit = async e => {
   $('newPasswordForm').hidden = true;
   $('loginForm').hidden = false;
   $('forgotPasswordBtn').hidden = false;
-  $('email').value = 'michelodanny4@gmail.com';
+  $('email').value = '';
   $('password').value = '';
 
   $('loginMsg').textContent =
@@ -1253,6 +1259,4 @@ $('userForm').addEventListener('submit', async e => {
   }
 });
 
-// Load users when the User Management page is opened
-document.querySelector('[data-page="users"]')?.addEventListener('click', loadUsers);
 
