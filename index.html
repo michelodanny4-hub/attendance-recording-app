@@ -139,6 +139,29 @@ td button{padding:6px 10px;min-height:36px;margin-right:4px}
   .sidebar,.main-header,.panel-head button,.panel-head input{display:none}main{margin:0}
 }
 
+/* RECORD ATTENDANCE: professional student rows */
+#attendanceList{counter-reset:row;padding:0;margin-top:14px;color:var(--ink)}
+#attendanceList:has(>div){border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+#attendanceList>div{counter-increment:row;display:flex!important;align-items:center;gap:14px!important;padding:12px 16px!important;border-bottom:1px solid var(--line)!important;transition:background .15s}
+#attendanceList>div:last-child{border-bottom:0!important}
+#attendanceList>div:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+#attendanceList>div::before{content:counter(row);flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--th);color:var(--th-ink);font-size:.8rem;font-weight:700}
+#attendanceList>div>div{flex:1;min-width:0}
+#attendanceList strong{display:block;font-size:.97rem;color:var(--ink);overflow-wrap:anywhere}
+#attendanceList small{display:block;margin-top:2px;color:var(--muted);font-size:.8rem;letter-spacing:.3px}
+#attendanceList select{width:140px;flex:0 0 140px;padding:10px 12px;font-weight:600;border-width:2px;cursor:pointer}
+#attendanceList select:has(option[value="Present"]:checked){border-color:#16a34a;color:color-mix(in srgb,#16a34a 70%,var(--ink));background:color-mix(in srgb,#16a34a 14%,var(--field))}
+#attendanceList select:has(option[value="Absent"]:checked){border-color:#dc2626;color:color-mix(in srgb,#dc2626 70%,var(--ink));background:color-mix(in srgb,#dc2626 14%,var(--field))}
+#attendanceList select:has(option[value="Late"]:checked){border-color:#ea580c;color:color-mix(in srgb,#ea580c 70%,var(--ink));background:color-mix(in srgb,#ea580c 14%,var(--field))}
+#attendanceList select:has(option[value="Excused"]:checked){border-color:#9333ea;color:color-mix(in srgb,#9333ea 70%,var(--ink));background:color-mix(in srgb,#9333ea 14%,var(--field))}
+#record .save-btn{max-width:360px;display:block;margin:18px auto 0;font-size:1rem;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+#record .panel-head input[type=date]{min-width:170px}
+@media (max-width:480px){
+  #attendanceList>div{padding:10px 12px!important;gap:10px!important}
+  #attendanceList>div::before{flex-basis:28px;width:28px;height:28px}
+  #attendanceList select{width:116px;flex-basis:116px;padding:9px 8px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
