@@ -1,320 +1,133 @@
+/* CNUC Attendance: merged stylesheet (your original colours + mobile menu + dark mode) */
+:root{
+  color-scheme:light dark;
+  --navy:#082b63; --blue:#1764bd; --gold:#d6a442; --danger:#dc2626; --ok:#16a34a;
+  --page:linear-gradient(135deg,#eaf4ff,#dcecff,#f4f9ff);
+  --card:#fff; --field:#fff; --ink:#102c55; --muted:#6b7890; --line:#d7e6f7;
+  --th:#eaf3ff; --th-ink:#173b70; --link:#1764bd;
+  --hdr:linear-gradient(120deg,#fff,#eaf3ff,#b9d9ff); --hdr-ink:#102c55;
+  --shadow:0 5px 16px rgba(15,55,100,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --page:#0a1730; --card:#12264a; --field:#0d1d3b; --ink:#eaf0fc; --muted:#a3b2cf; --line:#223a66;
+    --th:#1a3260; --th-ink:#eaf0fc; --link:#7fb2ff;
+    --hdr:linear-gradient(120deg,#0f2f66,#123a7d); --hdr-ink:#fff; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--page);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",Inter,Arial,sans-serif;line-height:1.45}
+h1,h2,h3{margin:0 0 6px}
+.muted{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+.msg{min-height:1.2em;color:var(--link);font-size:.9rem}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.9rem}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--field);color:var(--ink);min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,100,189,.25)}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:11px 16px;min-height:44px;background:var(--blue);color:#fff;transition:.2s}
+button:hover{filter:brightness(1.1)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.secondary{background:var(--line);color:var(--ink)}
+button.danger{background:var(--danger)}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Attendance Record</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
+/* login */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--navy),#123a7d)}
+.login-card{width:100%;max-width:420px;background:var(--card);border-radius:18px;padding:30px;border-bottom:5px solid var(--gold);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.login-card form button,.login-card .secondary{width:100%;margin-top:12px}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
 
-<!-- LOGIN -->
-<div id="login" class="login-wrap">
-  <section class="login-card">
-    <div class="logo">AR</div>
-    <h1>Attendance Record</h1>
-    <p class="muted">Sign in to manage attendance online.</p>
+/* sidebar (drawer on phones) */
+.sidebar{position:fixed;inset:0 auto 0 0;width:min(280px,82vw);background:var(--navy);color:#fff;z-index:40;display:flex;flex-direction:column;padding:25px 15px;padding-top:calc(25px + env(safe-area-inset-top,0px));transform:translateX(-100%);transition:transform .22s ease;overflow-y:auto;box-shadow:4px 0 18px rgba(8,43,99,.2)}
+.sidebar.open{transform:none}
+.brand{display:flex;align-items:center;gap:13px;margin:0 8px 24px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15);font-weight:700;line-height:1.4}
+.brand small{color:#b9d4f5;font-size:10px;letter-spacing:1.5px;font-weight:500}
+.logo-img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#fff;padding:3px;flex-shrink:0}
+.sidebar nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.nav{display:flex;align-items:center;width:100%;min-height:47px;padding:12px 14px;border-radius:9px;background:transparent;color:#dceaff;font-weight:500;text-align:left}
+.nav:hover{background:#174b91;filter:none}
+.nav.active{background:var(--blue);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.logout{margin-top:12px;background:#173d70;text-align:left}
+.logout:hover{background:#b42318}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.show{opacity:1;pointer-events:auto}
 
-    <form id="loginForm">
-      <label>Email</label>
-      <input id="email" type="email" required placeholder="admin@example.com">
-      <label>Password</label>
-      <input id="password" type="password" required placeholder="Password">
-      <button type="submit">Sign in</button>
-    </form>
-    <p id="loginMsg" class="msg"></p>
+/* header */
+main{min-height:100vh}
+.main-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:var(--hdr);color:var(--hdr-ink);border-bottom:4px solid var(--blue);box-shadow:0 4px 14px rgba(20,60,120,.12)}
+.main-header>div:nth-child(2){flex:1;min-width:0}
+.hamburger{background:transparent;color:inherit;font-size:1.6rem;padding:0;width:44px}
+.eyebrow{margin:0;font-size:.7rem;font-weight:800;letter-spacing:1.4px;color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main-header h2{font-size:1.25rem;font-weight:800;margin:0}
+.user{font-weight:700;font-size:.85rem;white-space:nowrap}
+.page{padding:16px 14px 40px;max-width:1300px;margin:0 auto}
 
-    <button type="button" id="forgotPasswordBtn" class="secondary">Forgot Password?</button>
+/* per-page accent colours (from your original design) */
+#menu{--accent:var(--gold)} #dashboard,#record,#reports,#settings,#users{--accent:var(--blue)}
+#students{--accent:#16a34a} #programs{--accent:#d6a442} #history{--accent:#7e22ce}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.page>.panel{background:color-mix(in srgb,var(--accent,var(--blue)) 7%,var(--card));border-top:5px solid var(--accent,var(--blue))}
+.panel .panel{background:var(--card);border-top:1px solid var(--line)}
+.panel h3{color:var(--th-ink)}
+#history .muted{color:#9333ea}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel-head input{width:auto}
 
-    <form id="resetEmailForm" hidden>
-      <label>Enter your registered email</label>
-      <input id="resetEmail" type="email" placeholder="Enter your email" required>
-      <button type="submit">Send Reset Link</button>
-      <button type="button" id="cancelReset" class="secondary">Cancel</button>
-      <p id="resetMsg" class="msg"></p>
-    </form>
+/* main menu */
+.hello{text-align:center;margin:6px 0 18px}
+.hello h2{font-size:1.5rem}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:140px;padding:18px 10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom:4px solid var(--gold);border-radius:16px;box-shadow:var(--shadow)}
+.menu-card:hover{transform:translateY(-2px)}
+.menu-card .ic{font-size:2rem;line-height:1}
+.menu-card .d{font-size:.8rem;color:var(--muted);font-weight:400}
 
-    <form id="newPasswordForm" hidden>
-      <h3>Create New Password</h3>
-      <label>New Password</label>
-      <input id="newPassword" type="password" minlength="8" required placeholder="New password">
-      <label>Confirm New Password</label>
-      <input id="confirmNewPassword" type="password" minlength="8" required placeholder="Confirm password">
-      <button type="submit">Save New Password</button>
-      <p id="newPasswordMsg" class="msg"></p>
-    </form>
-  </section>
-</div>
+/* dashboard */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat-card{margin:0;padding:16px;border-top:4px solid var(--c)!important;background:color-mix(in srgb,var(--c) 9%,var(--card))!important}
+.stats .stat-card:nth-child(1){--c:#2563eb}.stats .stat-card:nth-child(2){--c:#16a34a}
+.stats .stat-card:nth-child(3){--c:#dc2626}.stats .stat-card:nth-child(4){--c:#9333ea}
+.stat-card span{font-weight:600;font-size:.85rem;color:var(--muted)}
+.stat-card strong{display:block;font-size:1.9rem;margin-top:8px}
+.stat-card p{margin:0;font-size:.78rem}
+.dashboard-overview{display:grid;grid-template-columns:1fr;gap:16px}
+.attendance-summary-card{display:flex;align-items:center;gap:16px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.attendance-icon{font-size:2.4rem;padding-right:14px;border-right:2px solid var(--line)}
+#todaySummary{flex:1;min-width:0}
+#weeklyChartContent{background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--line)}
+#programmeSummary table,#programmeSummary tr,#programmeSummary td{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+#programmeSummary th{background:var(--th)!important;color:var(--th-ink)!important;border-color:var(--line)!important}
 
-<!-- APP -->
-<div id="app" hidden>
+/* tables, lists */
+.empty{color:var(--muted);padding:14px 0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.9rem}
+th{background:var(--th);color:var(--th-ink);font-size:.82rem}
+tbody tr:hover{background:color-mix(in srgb,var(--accent,var(--blue)) 12%,transparent)}
+#historyContent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+#historyContent th{background:#7e22ce;color:#fff}
+td button{padding:6px 10px;min-height:36px;margin-right:4px}
+.save-btn{width:100%;margin-top:14px;background:var(--ok)}
+.student-form{display:grid}
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <img src="cnuc-logo.png" alt="CNU University Logo" class="logo-img">
-      <span>Attendance<br><small>RECORD SYSTEM</small></span>
-    </div>
-    <nav>
-      <button class="nav active" data-page="menu">⌂ Main Menu</button>
-      <button class="nav" data-page="dashboard">▦ Dashboard</button>
-      <button class="nav" data-page="students">♙ Students</button>
-      <button class="nav" data-page="programs">▣ Programs</button>
-      <button class="nav" data-page="record">✓ Record Attendance</button>
-      <button class="nav" data-page="reports">▤ Reports</button>
-      <button class="nav" data-page="history">◷ View History</button>
-      <button class="nav" data-page="users">👥 User Management</button>
-      <button class="nav" data-page="settings">⚙ Settings</button>
-    </nav>
-    <button id="logout" class="logout">↪ Sign out</button>
-  </aside>
-
-  <div class="scrim" id="scrim"></div>
-
-  <main>
-    <header class="main-header">
-      <button class="hamburger" id="menuBtn" aria-label="Open menu">☰</button>
-      <div>
-        <p class="eyebrow">CHILANGA NORTH UNIVERSITY COLLEGE</p>
-        <h2 id="pageTitle">Main Menu</h2>
-      </div>
-      <div class="user">👤 Admin</div>
-    </header>
-
-    <!-- MAIN MENU -->
-    <section id="menu" class="page">
-      <div class="hello">
-        <h2>Welcome to CNUC</h2>
-        <p class="muted">Select a module below to continue.</p>
-      </div>
-      <div class="menu-grid">
-        <button class="menu-card" data-page="dashboard" data-title="Dashboard"><span class="ic">▦</span><strong>Dashboard</strong><span class="d">View attendance statistics</span></button>
-        <button class="menu-card" data-page="students" data-title="Students"><span class="ic">♙</span><strong>Students</strong><span class="d">Register and manage students</span></button>
-        <button class="menu-card" data-page="programs" data-title="Programs"><span class="ic">▣</span><strong>Programs</strong><span class="d">Manage university programs</span></button>
-        <button class="menu-card" data-page="record" data-title="Record Attendance"><span class="ic">✓</span><strong>Record Attendance</strong><span class="d">Mark student attendance</span></button>
-        <button class="menu-card" data-page="reports" data-title="Reports"><span class="ic">▤</span><strong>Reports</strong><span class="d">View and export reports</span></button>
-        <button class="menu-card" data-page="history" data-title="View History"><span class="ic">◷</span><strong>View History</strong><span class="d">Per-student records</span></button>
-        <button class="menu-card" data-page="users" data-title="User Management"><span class="ic">👥</span><strong>User Management</strong><span class="d">Manage staff accounts</span></button>
-        <button class="menu-card" data-page="settings" data-title="Settings"><span class="ic">⚙</span><strong>Settings</strong><span class="d">System preferences</span></button>
-      </div>
-    </section>
-
-    <!-- DASHBOARD -->
-    <section id="dashboard" class="page" hidden>
-      <div class="stats">
-        <article class="panel stat-card"><span>👨‍🎓 Total Students</span><strong id="totalStudents">0</strong><p class="muted">Registered learners</p></article>
-        <article class="panel stat-card"><span>🟢 Present Today</span><strong id="presentToday">0</strong><p class="muted">Present or late</p></article>
-        <article class="panel stat-card"><span>🔴 Absent Today</span><strong id="absentToday">0</strong><p class="muted">Students absent</p></article>
-        <article class="panel stat-card"><span>📊 Attendance Rate</span><strong id="rateToday">0%</strong><p class="muted">Today's attendance</p></article>
-      </div>
-
-      <div class="dashboard-overview">
-        <article class="panel">
-          <div class="panel-head"><div><h3>📚 Programme Summary</h3><p class="muted">Students enrolled in each programme.</p></div></div>
-          <div id="programmeSummary">Loading programme statistics...</div>
-        </article>
-        <article class="panel">
-          <div class="panel-head"><div><h3>📅 Today's Attendance Overview</h3><p class="muted">Summary of today's records.</p></div></div>
-          <div class="attendance-summary-card">
-            <div class="attendance-icon">👥</div>
-            <div id="todaySummary" class="empty">No attendance records for today yet.</div>
-          </div>
-        </article>
-      </div>
-
-      <article class="panel">
-        <div id="weeklyChart">
-          <h3>Weekly Attendance</h3>
-          <p class="muted">Attendance trends over the last 7 days.</p>
-          <div id="weeklyChartContent">Loading weekly attendance...</div>
-        </div>
-      </article>
-
-      <article class="panel">
-        <h3>📊 Monthly Attendance</h3>
-        <p class="muted">Attendance trends for each month.</p>
-        <div id="monthlyChartContent">Loading monthly attendance...</div>
-      </article>
-    </section>
-
-    <!-- STUDENTS -->
-    <section id="students" class="page" hidden>
-      <article class="panel">
-        <div class="panel-head">
-          <div><h3>Student Directory</h3><p class="muted">Register and manage university students.</p></div>
-          <button id="addStudentBtn">+ Add student</button>
-        </div>
-
-        <div id="studentFormWrap" class="panel" hidden>
-          <h3>Register New Student</h3>
-          <p class="muted">Enter the student's details below.</p>
-          <form id="studentForm" class="student-form">
-            <label for="studentName">Student Full Name</label>
-            <input id="studentName" type="text" required placeholder="Enter student full name">
-            <label for="studentCode">Student ID / Number</label>
-            <input id="studentCode" type="text" required placeholder="Enter student ID">
-            <label for="studentClass">Semester</label>
-            <input id="studentClass" type="text" placeholder="e.g. Semester 1">
-            <label for="studentProgram">University Programme</label>
-            <select id="studentProgram" required><option value="">Select Programme</option></select>
-            <div class="panel-head" style="margin-top:14px">
-              <button type="submit">Save Student</button>
-              <button type="button" id="cancelStudent" class="secondary">Cancel</button>
-            </div>
-          </form>
-        </div>
-
-        <label for="programFilter">Filter by Programme</label>
-        <select id="programFilter"><option value="">All Programmes</option></select>
-
-        <div class="table-wrap" style="margin-top:14px">
-          <table>
-            <thead><tr><th>Student ID</th><th>Name</th><th>Semester</th><th>Program</th><th>Actions</th></tr></thead>
-            <tbody id="studentsRows"></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-
-    <!-- PROGRAMS -->
-    <section id="programs" class="page" hidden>
-      <article class="panel">
-        <div class="panel-head">
-          <div><h3>University Programmes</h3><p class="muted">Manage all programmes offered by the university.</p></div>
-          <button id="addProgramBtn" type="button">+ Add Programme</button>
-        </div>
-
-        <div id="programFormWrap" class="panel" hidden>
-          <h3>Register New Programme</h3>
-          <form id="programForm">
-            <label for="programName">Programme Name</label>
-            <input id="programName" type="text" placeholder="Enter programme name" required>
-            <div class="panel-head" style="margin-top:14px">
-              <button type="submit">Save Programme</button>
-              <button type="button" id="cancelProgram" class="secondary">Cancel</button>
-            </div>
-            <p id="programMsg" class="msg"></p>
-          </form>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>No.</th><th>Programme Name</th><th>Registered Students</th><th>Actions</th></tr></thead>
-            <tbody id="programsRows"></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-
-    <!-- RECORD ATTENDANCE -->
-    <section id="record" class="page" hidden>
-      <article class="panel">
-        <div class="panel-head">
-          <div><h3>Record attendance</h3><p class="muted">Choose a date and mark each student.</p></div>
-          <input id="attendanceDate" type="date">
-        </div>
-        <div id="attendanceList" class="empty">Add students first to record attendance.</div>
-        <button id="saveAttendance" class="save-btn">Save attendance</button>
-        <p id="recordMsg" class="msg"></p>
-      </article>
-    </section>
-
-    <!-- REPORTS -->
-    <section id="reports" class="page" hidden>
-      <article class="panel">
-        <div class="panel-head">
-          <div><h3>Attendance report</h3><p class="muted">View records by date.</p></div>
-          <input id="reportDate" type="date">
-          <button id="loadReport">View report</button>
-          <button id="printReport">🖨 Print Report</button>
-        </div>
-        <div id="reportContent" class="empty">Select a date and view the report.</div>
-      </article>
-    </section>
-
-    <!-- HISTORY -->
-    <section id="history" class="page" hidden>
-      <article class="panel">
-        <h3>Student Attendance History</h3>
-        <p class="muted">View each student's attendance records and statistics.</p>
-        <div id="historyContent"><p>Select a student to view attendance history.</p></div>
-      </article>
-    </section>
-
-    <!-- SETTINGS -->
-    <section id="settings" class="page" hidden>
-      <article class="panel">
-        <h2>⚙ System Settings</h2>
-        <p class="muted">Configure your school's information and application preferences.</p>
-        <hr>
-        <h3>🏫 School Information</h3>
-        <div id="savedSchoolInfo" hidden></div>
-        <button type="button" id="editSchoolInfo" hidden>Edit School Information</button>
-        <form id="settingsForm">
-          <label>School Name</label>
-          <input id="schoolName" type="text" placeholder="Enter school name" required>
-          <label>School Address</label>
-          <input id="schoolAddress" type="text" placeholder="Enter school address" required>
-          <label>Contact Number</label>
-          <input id="schoolContact" type="tel" placeholder="Enter contact number" required>
-          <button type="submit" style="margin-top:14px">Save School Information</button>
-        </form>
-        <p id="settingsMsg" class="msg"></p>
-        <hr>
-        <h3>🛠 Application Settings</h3>
-        <form id="appSettingsForm">
-          <label>Academic Year</label>
-          <input id="academicYear" type="text" placeholder="e.g. 2026" required>
-          <label>Attendance Session</label>
-          <select id="attendanceSession"><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option><option value="Full Day">Full Day</option></select>
-          <label>Default Attendance Status</label>
-          <select id="defaultAttendance"><option value="Present">Present</option><option value="Absent">Absent</option><option value="Late">Late</option><option value="Excused">Excused</option></select>
-          <label>Date Format</label>
-          <select id="dateFormat"><option value="YYYY-MM-DD">YYYY-MM-DD</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option></select>
-          <button type="submit" style="margin-top:14px">Save Application Settings</button>
-        </form>
-        <p id="appSettingsMsg" class="msg"></p>
-      </article>
-    </section>
-
-    <!-- USER MANAGEMENT -->
-    <section id="users" class="page" hidden>
-      <article class="panel">
-        <h2>👥 User Management</h2>
-        <p class="muted">Manage university administrators, lecturers and staff.</p>
-        <hr>
-        <h3>Register New User</h3>
-        <form id="userForm">
-          <label>Full Name</label>
-          <input id="userFullName" type="text" placeholder="Enter full name" required>
-          <label>Email Address</label>
-          <input id="userEmail" type="email" placeholder="Enter email address" required>
-          <label>User Role</label>
-          <select id="userRole" required>
-            <option value="">Select user role</option>
-            <option value="administrator">Administrator</option>
-            <option value="lecturer">Lecturer</option>
-            <option value="staff">Staff</option>
-          </select>
-          <p class="muted" style="margin-top:10px">User accounts will be created through the secure administrator process.</p>
-          <button type="submit">Register User</button>
-        </form>
-        <p id="userMsg" class="msg"></p>
-        <hr>
-        <h3>Registered Users</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Full Name</th><th>Email</th><th>Role</th></tr></thead>
-            <tbody id="usersRows"></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
-
-  </main>
-</div>
-
-<script src="app.js"></script>
-</body>
-</html>
+/* tablet / desktop: sidebar pinned */
+@media (min-width:900px){
+  .sidebar{transform:none;width:250px}
+  .scrim,.hamburger{display:none}
+  main{margin-left:250px}
+  .main-header{min-height:110px;padding:20px 28px}
+  .eyebrow{font-size:.85rem}
+  .main-header h2{font-size:2rem}
+  .stats{grid-template-columns:repeat(4,1fr);gap:18px}
+  .menu-grid{grid-template-columns:repeat(4,1fr)}
+  .dashboard-overview{grid-template-columns:1fr 1fr}
+  .student-form{grid-template-columns:repeat(2,1fr);column-gap:16px}
+}
+@media (max-width:380px){.stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sidebar,.scrim,button{transition:none}}
+@media print{
+  :root{color-scheme:light;--page:#fff;--card:#fff;--field:#fff;--ink:#000;--muted:#333;--line:#ccc;--th:#eee;--th-ink:#000}
+  .sidebar,.main-header,.panel-head button,.panel-head input{display:none}main{margin:0}
+}
