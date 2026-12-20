@@ -1,1098 +1,320 @@
-[hidden] {
-    display: none !important;
-}*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6fb;color:#182230}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{background:white;padding:34px;border-radius:18px;width:min(420px,100%);box-shadow:0 12px 40px #17255412}.logo{display:inline-grid;place-items:center;background:#4f46e5;color:white;width:42px;height:42px;border-radius:12px;font-weight:800}.login-card h1{margin:18px 0 6px}.login-card p,.muted{color:#778197;font-size:14px}.login-card label{display:block;margin:16px 0 7px;font-size:13px;font-weight:600}input{padding:11px 12px;border:1px solid #dce1eb;border-radius:9px;background:#fff;font:inherit;min-width:0}form input{width:100%}button{border:0;border-radius:9px;background:#4f46e5;color:white;padding:11px 15px;font-weight:650;cursor:pointer}button:hover{filter:brightness(.95)}#loginForm button{width:100%;margin-top:20px}.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:#111827;color:white;padding:24px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;font-weight:700;margin:0 8px 35px}.brand small{font-size:9px;letter-spacing:1.5px;color:#9ca3af}.nav{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;margin:5px 0;padding:13px}.nav.active,.nav:hover{background:#3730a3;color:white}.logout{margin-top:auto;background:#273244;text-align:left}main{margin-left:240px;padding:30px;max-width:1500px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}header h2{margin:5px 0;font-size:28px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#8189a0;font-weight:700;margin:0}.user{font-size:13px;color:#667085}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stats article,.panel{background:white;border:1px solid #e8ebf2;border-radius:15px;padding:22px;box-shadow:0 3px 12px #11182705}.stats span{display:block;color:#788197;font-size:13px}.stats strong{display:block;font-size:32px;margin-top:12px}.panel h3{margin:0 0 8px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.panel-head .muted{margin:4px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:15px}th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f5;font-size:14px}th{color:#7b8497;font-size:12px}.empty{padding:22px;color:#8a93a5;text-align:center}.student-form{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:9px;margin:16px 0}.secondary{background:#e9ebf4;color:#343b4d}.save-btn{margin-top:18px}.attendance-row{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #edf0f5;gap:10px}.attendance-row .student{font-weight:600}.attendance-row small{display:block;color:#8a93a5;margin-top:3px}.status-select{max-width:150px}.msg{font-size:13px;color:#4f46e5}.danger{background:#fee2e2;color:#b91c1c;padding:7px 10px}@media(max-width:850px).sidebar{width:150px;padding:16px 8px}.brand span:not(.logo){display:none}.   .nav {
-  font-size: 12px !important;
-  text-align: left !important;
-  white-space: normal !important;
-  padding: 12px 5px !important;
-}
 
-.nav:first-letter {
-  font-size: 12px !important;
-}   .logout{font-size:0;text-align:center}.logout:first-letter{font-size:18px}main{margin-left:150px;padding:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.student-form{grid-template-columns:1fr 1fr}.panel-head{flex-wrap:wrap}}
-
-
-
-/* CHILANGA NORTH UNIVERSITY - BLUE AND WHITE THEME */
-
-body {
-  background: linear-gradient(135deg, #eaf4ff, #dcecff, #f4f9ff);
-  color: #102c55;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-main {
-  background: transparent;
-  min-height: 100vh;
-}
-
-/* Dark blue sidebar */
-.sidebar {
-  background: #082b63;
-  color: white;
-}
-
-.brand small {
-  color: #c5dcff;
-}
-
-.nav {
-  color: #dceaff;
-}
-
-.nav.active,
-.nav:hover {
-  background: #1764bd;
-  color: white;
-}
-
-/* White dashboard panels */
-.stats article,
-.panel {
-  background: white;
-  border: 1px solid #d7e6f7;
-  box-shadow: 0 5px 16px rgba(15, 55, 100, 0.08);
-}
-
-.stats strong,
-.panel h3,
-header h2 {
-  color: #102c55;
-}
-
-/* Light blue table headings */
-th {
-  background: #eaf3ff;
-  color: #173b70;
-}
-
-/* Blue action buttons */
-button {
-  background: #1764bd;
-  color: white;
-}
-
-/* Keep delete buttons red */
-.danger {
-  background: #fee2e2;
-  color: #b91c1c;
-}
-
-/* Keep secondary buttons grey */
-.secondary {
-  background: #e9ebf4;
-  color: #343b4d;
-}
-
-
-
-
-.app {
-  max-width: 1400px;
-  margin: auto;
-}
-
-header {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.card,
-.stat-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-}
-
-button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 11px 18px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-button:hover {
-  background: #1d4ed8;
-  transform: translateY(-1px);
-}
-
-input,
-select {
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 11px;
-  background: white;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-th {
-  background: #eff6ff;
-  color: #1e40af;
-  text-align: left;
-  padding: 14px;
-}
-
-td {
-  padding: 13px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-tr:hover {
-  background: #f8fafc;
-}
-
-.nav {
-  border-radius: 10px;
-  margin: 4px;
-}
-
-.nav.active {
-  background: #2563eb;
-  color: white;
-}
-
-@media (max-width: 768px) {
-  .app {
-    padding: 10px;
-  }
-
-  table {
-    font-size: 13px;
-  }
-
-  th,
-  td {
-    padding: 8px;
-  }
-
-  button {
-    max-width: 100%;
-  }
-}
-
-/* Today's Attendance Overview */
-#todaySummary {
-  background: #f8fafc;
-  padding: 20px;
-  border-radius: 14px;
-  border: 1px solid #e2e8f0;
-}
-
-#todaySummary .panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-}
-
-#todaySummary h3 {
-  color: #334155;
-}
-
-#todaySummary h2 {
-  color: #2563eb;
-  font-size: 30px;
-}
-
-/* Weekly Attendance */
-#weeklyChart {
-  background: #f8fafc;
-  padding: 20px;
-  border-radius: 14px;
-  margin-top: 25px;
-  border: 1px solid #e2e8f0;
-}
-
-#weeklyChart h3 {
-  color: #1e3a8a;
-}
-
-#weeklyChartContent {
-  background: #ffffff;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-}
-
-/* Student Management - Professional Design */
-#students .panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-
-#students h3 {
-  color: #1e3a8a;
-  font-weight: 700;
-}
-
-#students input,
-#students select {
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 11px;
-  outline: none;
-}
-
-#students input:focus,
-#students select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-
-#students button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  cursor: pointer;
-}
-
-#students button:hover {
-  background: #1d4ed8;
-}
-
-#students table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-#students th {
-  background: #eff6ff;
-  color: #1e3a8a;
-  padding: 12px;
-  text-align: left;
-}
-
-#students td {
-  padding: 12px;
-  border-bottom: 1px solid #e2e8f0;
-}
-/* VIEW HISTORY - PURPLE PROFESSIONAL DESIGN */
-
-#history .panel {
-  background: #faf5ff;
-  border: 1px solid #e9d5ff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 5px 15px rgba(88, 28, 135, 0.08);
-}
-
-#history h3 {
-  color: #6b21a8;
-  font-weight: 700;
-}
-
-#history .muted {
-  color: #7e22ce;
-}
-
-#historyContent {
-  background: #ffffff;
-  border: 1px solid #e9d5ff;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 20px;
-  min-height: 100px;
-}
-
-#historyContent table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-#historyContent th {
-  background: #7e22ce;
-  color: #ffffff;
-  padding: 12px;
-  text-align: left;
-}
-
-#historyContent td {
-  padding: 12px;
-  border-bottom: 1px solid #e9d5ff;
-}
-#historyContent tr:hover {
-  background: #f3e8ff;
-}
-    
-/* PROFESSIONAL DASHBOARD DESIGN */
-
-#dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-#dashboard .stats {
-  gap: 20px;
-  margin-bottom: 0;
-}
-
-#dashboard .stats article {
-  position: relative;
-  border-radius: 16px;
-  padding: 24px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#dashboard .stats article:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
-}
-
-#dashboard .stats span {
-  font-weight: 600;
-  color: #64748b;
-}
-
-#dashboard .stats strong {
-  font-size: 36px;
-  color: #172554;
-  margin-top: 16px;
-}
-
-#dashboard .stats p {
-  margin-bottom: 0;
-}
-
-#dashboard > .panel {
-  border-radius: 16px;
-  padding: 25px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-}
-
-#dashboard .panel h3 {
-  color: #172554;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-#dashboard .panel-head {
-  border-bottom: 1px solid #edf0f5;
-  padding-bottom: 14px;
-}
-
-#programmeSummary {
-  padding-top: 8px;
-}
-
-#todaySummary {
-  background: #f8fafc;
-  border-radius: 12px;
-  padding: 18px;
-}
-
-#weeklyChart {
-  background: #f8fafc;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 25px;
-}
-
-#weeklyChart h3 {
-  margin-bottom: 8px;
-}
-
-@media(max-width: 600px) {
-  #dashboard .stats {
-    grid-template-columns: 1fr;
-  }
-
-  #dashboard > .panel {
-    padding: 17px;
-  }
-}
-
- 
-/* DASHBOARD: PROGRAMMES AND ATTENDANCE SIDE BY SIDE */
-.dashboard-overview {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 22px;
-  align-items: stretch;
-}
-
-.dashboard-overview .panel {
-  border-radius: 16px;
-  padding: 20px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
-  min-width: 0;
-}
-
-.dashboard-overview .panel-head {
-  margin-bottom: 16px;
-}
-
-.dashboard-overview .panel h3 {
-  color: #172554;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.dashboard-overview .muted {
-  color: #64748b;
-  font-size: 13px;
-}
-
-.attendance-summary-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 105px;
-  padding: 20px;
-  border-radius: 12px;
-  background: #eef0ff;
-}
-
-.attendance-icon {
-  font-size: 48px;
-  border-right: 2px solid #c7c9e8;
-  padding-right: 20px;
-}
-
-#todaySummary {
-  flex: 1;
-  min-width: 0;
-  color: #172554;
-  background: transparent;
-  padding: 0;
-}
-
-#todaySummary p {
-  margin: 0;
-  line-height: 1.8;
-}
-
-@media(max-width: 600px) {
-  .dashboard-overview {
-    grid-template-columns: 1fr;
-  }
-}
-
-    /* FORCE DASHBOARD TWO-COLUMN LAYOUT */
-#dashboard .dashboard-overview {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  width: 100% !important;
-  gap: 20px !important;
-}
-
-#dashboard .dashboard-overview > article {
-  width: auto !important;
-  min-width: 0 !important;
-}
-
-@media (max-width: 600px) {
-  #dashboard .dashboard-overview {
-    grid-template-columns: 1fr !important;
-  }
-}   
-/* DASHBOARD STATISTICS CARD COLOURS */
-
-#dashboard .stats article:nth-child(1) {
-  border-top: 4px solid #2563eb;
-  background: #eff6ff;
-}
-
-#dashboard .stats article:nth-child(2) {
-  border-top: 4px solid #16a34a;
-  background: #f0fdf4;
-}
-
-#dashboard .stats article:nth-child(3) {
-  border-top: 4px solid #dc2626;
-  background: #fef2f2;
-}
-
-#dashboard .stats article:nth-child(4) {
-  border-top: 4px solid #9333ea;
-  background: #faf5ff;
-}
-/* STUDENTS TABLE IMPROVEMENTS */
-
-#students table {
-  border-spacing: 0;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-#students tbody tr {
-  transition: background 0.2s;
-}
-
-#students tbody tr:hover {
-  background: #f1f5f9;
-}
-
-#students td {
-  font-size: 14px;
-  color: #334155;
-}
-
-#students th {
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-#students tbody tr:last-child td {
-  border-bottom: none;
-}
-/* PROGRAMMES PAGE - PROFESSIONAL DESIGN */
-
-#programs .panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-
-#programs h3 {
-  color: #1e3a8a;
-  font-weight: 700;
-}
-
-#programs table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-#programs th {
-  background: #eff6ff;
-  color: #1e3a8a;
-  padding: 14px;
-  text-align: left;
-  font-size: 13px;
-}
-
-#programs td {
-  padding: 14px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #334155;
-  font-size: 14px;
-}
-
-#programs tbody tr:hover {
-  background: #f1f5f9;
-}
-/* ATTENDANCE PAGE - PROFESSIONAL DESIGN */
-
-#record .panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 24px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-
-#record h3 {
-  color: #1e3a8a;
-  font-weight: 700;
-}
-
-#record input[type="date"] {
-  padding: 11px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-}
-
-#record #attendanceList {
-  margin-top: 20px;
-  border-radius: 10px;
-}
-
-#record #saveAttendance {
-  background: #2563eb;
-  color: white;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-#record #saveAttendance:hover {
-  background: #1d4ed8;
-}
-/* REPORTS PAGE - PROFESSIONAL DESIGN */
-
-#reports .panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 24px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-
-#reports h3 {
-  color: #1e3a8a;
-  font-weight: 700;
-}
-
-#reports input[type="date"] {
-  padding: 11px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-}
-
-#reports button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 16px;
-  cursor: pointer;
-}
-
-#reports button:hover {
-  background: #1d4ed8;
-}
-
-#reports table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-#reports th {
-  background: #eff6ff;
-  color: #1e3a8a;
-  padding: 12px;
-  text-align: left;
-}
-
-#reports td {
-  padding: 12px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-/* CNU UNIVERSITY SIDEBAR LOGO */
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-  border-radius: 8px;
-  background: white;
-  padding: 3px;
-  flex-shrink: 0;
-}
-/* CHILANGA NORTH UNIVERSITY HEADER */
-.main-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 135px;
-  padding: 22px 28px;
-  background: linear-gradient(120deg, #ffffff, #eaf3ff, #b9d9ff);
-  border-bottom: 4px solid #1764bd;
-  box-shadow: 0 4px 14px rgba(20, 60, 120, 0.12);
-}
-
-.main-header .eyebrow {
-  color: #174b91;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin-bottom: 8px;
-}
-
-.main-header h2 {
-  color: #102c55;
-  font-size: 32px;
-  font-weight: 800;
-  margin: 0;
-}
-
-.main-header .user {
-  color: #102c55;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* FINAL UNIVERSITY COLOUR CORRECTIONS */
-
-.sidebar {
-  background: #082b63 !important;
-}
-
-button.danger {
-  background: #dc2626 !important;
-  color: white !important;
-}
-
-/* STUDENT DIRECTORY - LIGHT GREEN DESIGN */
-
-#students > .panel {
-  background: linear-gradient(135deg, #f0fff4, #e4f8eb) !important;
-  border: 1px solid #c6efd2 !important;
-  border-top: 5px solid #16a34a !important;
-  border-radius: 16px;
-  box-shadow: 0 5px 16px rgba(22, 163, 74, 0.10);
-}
-
-#students table {
-  background: transparent !important;
-}
-
-#students tbody tr {
-  background: rgba(255, 255, 255, 0.30);
-}
-
-#students tbody tr:hover {
-  background: #dcfce7 !important;
-}
-
-/* PROGRAMMES PAGE - CHAMPAGNE GOLD DESIGN */
-
-#programs > .panel {
-  background: linear-gradient(135deg, #fff8e8, #f8edcf) !important;
-  border: 1px solid #ead9b0 !important;
-  border-top: 5px solid #d6a442 !important;
-  border-radius: 16px;
-  box-shadow: 0 5px 16px rgba(180, 135, 45, 0.10);
-}
-
-#programs h3 {
-  color: #18345b !important;
-}
-
-#programs table {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-#programs th {
-  background: #f8edcf;
-  color: #18345b;
-}
-
-#programs tbody tr:hover {
-  background: #fff4da !important;
-}
-
-
-/* CNUC - PROFESSIONAL MOBILE LAYOUT */
-
-@media (max-width: 600px) {
-
-  /* Narrow mobile sidebar */
-  .sidebar {
-    width: 60px !important;
-    padding: 12px 5px !important;
-  }
-
-  .brand {
-    margin: 0 0 22px !important;
-    justify-content: center;
-  }
-
-  .logo-img {
-    width: 42px !important;
-    height: 42px !important;
-  }
-
-  .nav {
-    width: 100%;
-    margin: 5px 0 !important;
-    padding: 13px 3px !important;
-    text-align: center !important;
-  }
-
-  /* Give the main content more room */
-  main {
-    margin-left: 60px !important;
-    padding: 12px !important;
-    width: auto;
-  }
-
-  /* Compact university heading */
-  .main-header {
-    min-height: auto !important;
-    padding: 16px !important;
-    gap: 10px !important;
-    align-items: flex-start !important;
-  }
-
-  .main-header .eyebrow {
-    font-size: 11px !important;
-    letter-spacing: 1px !important;
-    line-height: 1.4;
-  }
-
-  .main-header h2 {
-    font-size: 24px !important;
-    line-height: 1.2;
-  }
-
-  .main-header .user {
-    font-size: 12px !important;
-  }
-
-  /* Smaller dashboard cards */
-  #dashboard .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-
-  #dashboard .stats article {
-    padding: 14px !important;
-    min-width: 0;
-  }
-
-  #dashboard .stats span {
-    font-size: 12px !important;
-  }
-
-  #dashboard .stats strong {
-    font-size: 27px !important;
-    margin-top: 10px !important;
-  }
-
-  #dashboard .stats p {
-    font-size: 11px !important;
-  }
-
-  #dashboard > .panel {
-    padding: 14px !important;
-  }
-
-  .dashboard-overview {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
-  }
-
-  /* Prevent forms from becoming too wide */
-  .student-form {
-    grid-template-columns: 1fr !important;
-  }
-
-  input,
-  select,
-  button {
-    max-width: 100%;
-  }
-
-  /* Make tables scroll horizontally */
-  .table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
-/* Very narrow phones */
-@media (max-width: 380px) {
-  #dashboard .stats {
-    grid-template-columns: 1fr !important;
-  }
-
-  .main-header h2 {
-    font-size: 21px !important;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  #dashboard .stats {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-
-  #dashboard .stats article {
-    min-width: 0 !important;
-    padding: 12px !important;
-  }
-}
-/* FORCE MOBILE DASHBOARD CARDS INTO TWO COLUMNS */
-@media screen and (max-width: 600px) {
-  #dashboard > .stats {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px !important;
-    width: 100% !important;
-  }
-
-  #dashboard > .stats > article {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 12px !important;
-  }
-}
-/* MOBILE SIDEBAR - SHOW MENU NAMES */
-@media (max-width: 600px) {
-  .sidebar {
-    width: 150px !important;
-    padding: 15px 8px !important;
-  }
-
-  .brand span:not(.logo) {
-    display: inline !important;
-  }
-
-  .nav {
-    font-size: 12px !important;
-    text-align: left !important;
-    padding: 12px 8px !important;
-    white-space: normal;
-  }
-
-  .nav:first-letter {
-    font-size: inherit !important;
-  }
-
-  .logout {
-    font-size: 12px !important;
-    text-align: left !important;
-  }
-
-  main {
-    margin-left: 150px !important;
-  }
-}
-
-/* =================================
-   CNUC PROFESSIONAL SIDEBAR DESIGN
-================================= */
-
-.sidebar {
-  width: 250px !important;
-  background: #082b63 !important;
-  padding: 25px 15px !important;
-  box-shadow: 4px 0 18px rgba(8, 43, 99, 0.12);
-  border-right: 1px solid #163e75;
-}
-
-.brand {
-  gap: 13px !important;
-  margin: 0 8px 38px !important;
-  padding-bottom: 22px;
-  border-bottom: 1px solid rgba(255,255,255,0.15);
-}
-
-.brand span {
-  color: #ffffff;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.brand small {
-  color: #b9d4f5 !important;
-  font-size: 10px !important;
-  letter-spacing: 1.5px;
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.sidebar .nav {
-  display: flex !important;
-  align-items: center;
-  width: 100%;
-  min-height: 47px;
-  padding: 12px 14px !important;
-  margin: 0 !important;
-  border-radius: 9px;
-  background: transparent !important;
-  color: #dceaff !important;
-  font-size: 14px !important;
-  font-weight: 500;
-  text-align: left !important;
-  transition: background 0.2s ease;
-}
-
-.sidebar .nav:hover {
-  background: #174b91 !important;
-  color: white !important;
-}
-
-.sidebar .nav.active {
-  background: #1764bd !important;
-  color: white !important;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.sidebar .logout {
-  min-height: 45px;
-  border-radius: 9px;
-  background: #173d70 !important;
-  color: white !important;
-  text-align: left;
-}
-
-.sidebar .logout:hover {
-  background: #b42318 !important;
-}
-/* Keep the main content aligned with the sidebar */
-main {
-  margin-left: 250px !important;
-}
-
-/* Tablet layout */
-@media (max-width: 850px) {
-  .sidebar {
-    width: 190px !important;
-  }
-
-  main {
-    margin-left: 190px !important;
-    padding: 18px !important;
-  }
-}
-
-/* Phone layout */
-@media (max-width: 600px) {
-  .sidebar {
-    width: 145px !important;
-    padding: 12px 8px !important;
-  }
-
-  main {
-    margin-left: 145px !important;
-    padding: 10px !important;
-  }
-
-  .logo-img {
-    width: 38px !important;
-    height: 38px !important;
-  }
-
-  .sidebar .nav {
-    font-size: 11px !important;
-    padding: 10px 6px !important;
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Attendance Record</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login-wrap">
+  <section class="login-card">
+    <div class="logo">AR</div>
+    <h1>Attendance Record</h1>
+    <p class="muted">Sign in to manage attendance online.</p>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" required placeholder="admin@example.com">
+      <label>Password</label>
+      <input id="password" type="password" required placeholder="Password">
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="loginMsg" class="msg"></p>
+
+    <button type="button" id="forgotPasswordBtn" class="secondary">Forgot Password?</button>
+
+    <form id="resetEmailForm" hidden>
+      <label>Enter your registered email</label>
+      <input id="resetEmail" type="email" placeholder="Enter your email" required>
+      <button type="submit">Send Reset Link</button>
+      <button type="button" id="cancelReset" class="secondary">Cancel</button>
+      <p id="resetMsg" class="msg"></p>
+    </form>
+
+    <form id="newPasswordForm" hidden>
+      <h3>Create New Password</h3>
+      <label>New Password</label>
+      <input id="newPassword" type="password" minlength="8" required placeholder="New password">
+      <label>Confirm New Password</label>
+      <input id="confirmNewPassword" type="password" minlength="8" required placeholder="Confirm password">
+      <button type="submit">Save New Password</button>
+      <p id="newPasswordMsg" class="msg"></p>
+    </form>
+  </section>
+</div>
+
+<!-- APP -->
+<div id="app" hidden>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="cnuc-logo.png" alt="CNU University Logo" class="logo-img">
+      <span>Attendance<br><small>RECORD SYSTEM</small></span>
+    </div>
+    <nav>
+      <button class="nav active" data-page="menu">⌂ Main Menu</button>
+      <button class="nav" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav" data-page="students">♙ Students</button>
+      <button class="nav" data-page="programs">▣ Programs</button>
+      <button class="nav" data-page="record">✓ Record Attendance</button>
+      <button class="nav" data-page="reports">▤ Reports</button>
+      <button class="nav" data-page="history">◷ View History</button>
+      <button class="nav" data-page="users">👥 User Management</button>
+      <button class="nav" data-page="settings">⚙ Settings</button>
+    </nav>
+    <button id="logout" class="logout">↪ Sign out</button>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="main-header">
+      <button class="hamburger" id="menuBtn" aria-label="Open menu">☰</button>
+      <div>
+        <p class="eyebrow">CHILANGA NORTH UNIVERSITY COLLEGE</p>
+        <h2 id="pageTitle">Main Menu</h2>
+      </div>
+      <div class="user">👤 Admin</div>
+    </header>
+
+    <!-- MAIN MENU -->
+    <section id="menu" class="page">
+      <div class="hello">
+        <h2>Welcome to CNUC</h2>
+        <p class="muted">Select a module below to continue.</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card" data-page="dashboard" data-title="Dashboard"><span class="ic">▦</span><strong>Dashboard</strong><span class="d">View attendance statistics</span></button>
+        <button class="menu-card" data-page="students" data-title="Students"><span class="ic">♙</span><strong>Students</strong><span class="d">Register and manage students</span></button>
+        <button class="menu-card" data-page="programs" data-title="Programs"><span class="ic">▣</span><strong>Programs</strong><span class="d">Manage university programs</span></button>
+        <button class="menu-card" data-page="record" data-title="Record Attendance"><span class="ic">✓</span><strong>Record Attendance</strong><span class="d">Mark student attendance</span></button>
+        <button class="menu-card" data-page="reports" data-title="Reports"><span class="ic">▤</span><strong>Reports</strong><span class="d">View and export reports</span></button>
+        <button class="menu-card" data-page="history" data-title="View History"><span class="ic">◷</span><strong>View History</strong><span class="d">Per-student records</span></button>
+        <button class="menu-card" data-page="users" data-title="User Management"><span class="ic">👥</span><strong>User Management</strong><span class="d">Manage staff accounts</span></button>
+        <button class="menu-card" data-page="settings" data-title="Settings"><span class="ic">⚙</span><strong>Settings</strong><span class="d">System preferences</span></button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page" hidden>
+      <div class="stats">
+        <article class="panel stat-card"><span>👨‍🎓 Total Students</span><strong id="totalStudents">0</strong><p class="muted">Registered learners</p></article>
+        <article class="panel stat-card"><span>🟢 Present Today</span><strong id="presentToday">0</strong><p class="muted">Present or late</p></article>
+        <article class="panel stat-card"><span>🔴 Absent Today</span><strong id="absentToday">0</strong><p class="muted">Students absent</p></article>
+        <article class="panel stat-card"><span>📊 Attendance Rate</span><strong id="rateToday">0%</strong><p class="muted">Today's attendance</p></article>
+      </div>
+
+      <div class="dashboard-overview">
+        <article class="panel">
+          <div class="panel-head"><div><h3>📚 Programme Summary</h3><p class="muted">Students enrolled in each programme.</p></div></div>
+          <div id="programmeSummary">Loading programme statistics...</div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>📅 Today's Attendance Overview</h3><p class="muted">Summary of today's records.</p></div></div>
+          <div class="attendance-summary-card">
+            <div class="attendance-icon">👥</div>
+            <div id="todaySummary" class="empty">No attendance records for today yet.</div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div id="weeklyChart">
+          <h3>Weekly Attendance</h3>
+          <p class="muted">Attendance trends over the last 7 days.</p>
+          <div id="weeklyChartContent">Loading weekly attendance...</div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>📊 Monthly Attendance</h3>
+        <p class="muted">Attendance trends for each month.</p>
+        <div id="monthlyChartContent">Loading monthly attendance...</div>
+      </article>
+    </section>
+
+    <!-- STUDENTS -->
+    <section id="students" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Student Directory</h3><p class="muted">Register and manage university students.</p></div>
+          <button id="addStudentBtn">+ Add student</button>
+        </div>
+
+        <div id="studentFormWrap" class="panel" hidden>
+          <h3>Register New Student</h3>
+          <p class="muted">Enter the student's details below.</p>
+          <form id="studentForm" class="student-form">
+            <label for="studentName">Student Full Name</label>
+            <input id="studentName" type="text" required placeholder="Enter student full name">
+            <label for="studentCode">Student ID / Number</label>
+            <input id="studentCode" type="text" required placeholder="Enter student ID">
+            <label for="studentClass">Semester</label>
+            <input id="studentClass" type="text" placeholder="e.g. Semester 1">
+            <label for="studentProgram">University Programme</label>
+            <select id="studentProgram" required><option value="">Select Programme</option></select>
+            <div class="panel-head" style="margin-top:14px">
+              <button type="submit">Save Student</button>
+              <button type="button" id="cancelStudent" class="secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <label for="programFilter">Filter by Programme</label>
+        <select id="programFilter"><option value="">All Programmes</option></select>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Student ID</th><th>Name</th><th>Semester</th><th>Program</th><th>Actions</th></tr></thead>
+            <tbody id="studentsRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>University Programmes</h3><p class="muted">Manage all programmes offered by the university.</p></div>
+          <button id="addProgramBtn" type="button">+ Add Programme</button>
+        </div>
+
+        <div id="programFormWrap" class="panel" hidden>
+          <h3>Register New Programme</h3>
+          <form id="programForm">
+            <label for="programName">Programme Name</label>
+            <input id="programName" type="text" placeholder="Enter programme name" required>
+            <div class="panel-head" style="margin-top:14px">
+              <button type="submit">Save Programme</button>
+              <button type="button" id="cancelProgram" class="secondary">Cancel</button>
+            </div>
+            <p id="programMsg" class="msg"></p>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No.</th><th>Programme Name</th><th>Registered Students</th><th>Actions</th></tr></thead>
+            <tbody id="programsRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- RECORD ATTENDANCE -->
+    <section id="record" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Record attendance</h3><p class="muted">Choose a date and mark each student.</p></div>
+          <input id="attendanceDate" type="date">
+        </div>
+        <div id="attendanceList" class="empty">Add students first to record attendance.</div>
+        <button id="saveAttendance" class="save-btn">Save attendance</button>
+        <p id="recordMsg" class="msg"></p>
+      </article>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="page" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Attendance report</h3><p class="muted">View records by date.</p></div>
+          <input id="reportDate" type="date">
+          <button id="loadReport">View report</button>
+          <button id="printReport">🖨 Print Report</button>
+        </div>
+        <div id="reportContent" class="empty">Select a date and view the report.</div>
+      </article>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page" hidden>
+      <article class="panel">
+        <h3>Student Attendance History</h3>
+        <p class="muted">View each student's attendance records and statistics.</p>
+        <div id="historyContent"><p>Select a student to view attendance history.</p></div>
+      </article>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="page" hidden>
+      <article class="panel">
+        <h2>⚙ System Settings</h2>
+        <p class="muted">Configure your school's information and application preferences.</p>
+        <hr>
+        <h3>🏫 School Information</h3>
+        <div id="savedSchoolInfo" hidden></div>
+        <button type="button" id="editSchoolInfo" hidden>Edit School Information</button>
+        <form id="settingsForm">
+          <label>School Name</label>
+          <input id="schoolName" type="text" placeholder="Enter school name" required>
+          <label>School Address</label>
+          <input id="schoolAddress" type="text" placeholder="Enter school address" required>
+          <label>Contact Number</label>
+          <input id="schoolContact" type="tel" placeholder="Enter contact number" required>
+          <button type="submit" style="margin-top:14px">Save School Information</button>
+        </form>
+        <p id="settingsMsg" class="msg"></p>
+        <hr>
+        <h3>🛠 Application Settings</h3>
+        <form id="appSettingsForm">
+          <label>Academic Year</label>
+          <input id="academicYear" type="text" placeholder="e.g. 2026" required>
+          <label>Attendance Session</label>
+          <select id="attendanceSession"><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option><option value="Full Day">Full Day</option></select>
+          <label>Default Attendance Status</label>
+          <select id="defaultAttendance"><option value="Present">Present</option><option value="Absent">Absent</option><option value="Late">Late</option><option value="Excused">Excused</option></select>
+          <label>Date Format</label>
+          <select id="dateFormat"><option value="YYYY-MM-DD">YYYY-MM-DD</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option></select>
+          <button type="submit" style="margin-top:14px">Save Application Settings</button>
+        </form>
+        <p id="appSettingsMsg" class="msg"></p>
+      </article>
+    </section>
+
+    <!-- USER MANAGEMENT -->
+    <section id="users" class="page" hidden>
+      <article class="panel">
+        <h2>👥 User Management</h2>
+        <p class="muted">Manage university administrators, lecturers and staff.</p>
+        <hr>
+        <h3>Register New User</h3>
+        <form id="userForm">
+          <label>Full Name</label>
+          <input id="userFullName" type="text" placeholder="Enter full name" required>
+          <label>Email Address</label>
+          <input id="userEmail" type="email" placeholder="Enter email address" required>
+          <label>User Role</label>
+          <select id="userRole" required>
+            <option value="">Select user role</option>
+            <option value="administrator">Administrator</option>
+            <option value="lecturer">Lecturer</option>
+            <option value="staff">Staff</option>
+          </select>
+          <p class="muted" style="margin-top:10px">User accounts will be created through the secure administrator process.</p>
+          <button type="submit">Register User</button>
+        </form>
+        <p id="userMsg" class="msg"></p>
+        <hr>
+        <h3>Registered Users</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Full Name</th><th>Email</th><th>Role</th></tr></thead>
+            <tbody id="usersRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
